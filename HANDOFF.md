@@ -77,8 +77,8 @@ partial / deliberately not planned) → [`documentation/decisions.md`](documenta
 - **Build/test**: [`README.md`](README.md) (app) and
   [`tools/README.md`](tools/README.md) (pipeline); test layers in
   [`documentation/testing.md`](documentation/testing.md).
-- **Environment traps** (WSL quoting, ownership, Playwright libs) are in
-  [`AGENTS.md`](AGENTS.md) §Environment — read them first.
+- **Environment notes** (Windows-native toolchain: `python`, npm, Playwright
+  Chromium) are in [`AGENTS.md`](AGENTS.md) §Environment — read them first.
 - **Push** directly to `main` (no PRs); `Closes #N` / `Refs #N`; **verify the
   tracker after pushing** (`Closes #a #b` has silently closed only some).
 - Keep `data/` and `docs/` in sync with content/build changes; commit both.

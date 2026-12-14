@@ -89,20 +89,24 @@ function** is the `subtitle`, grouped level → lesson → point. E.g.
 `Passiv: werden + Partizip II` — "passive voice". Keep it consistent across
 levels.
 
-## Environment: Windows + WSL
+## Environment: Windows (native)
 
-The agent runs on Windows; the repo lives in WSL (e.g. `~/projects/stufe`).
+The repo lives on Windows at `C:\Users\Ivaylo\projects\stufe` (moved out of WSL
+on 2026-12-14). The agent runs PowerShell directly on Windows — no `wsl` wrapper
+is needed and the old WSL quoting/ownership traps do not apply here.
 
-1. **PowerShell → WSL quoting is mangled** (`$VAR`, `$(...)`, quotes). Never
-   inline complex bash — write a `.sh`/`.py` file and run
-   `wsl -e bash -lc "bash /tmp/x.sh"`. Don't put `$?` in a `wsl -e bash -lc "..."`
-   string (PowerShell expands it). Node via `nvm`.
-2. **File ownership**: on this machine `write`/`edit` land as your WSL user
-   (`ivaylo`), not root. If you ever see root-owned files, copy via
-   `wsl -e bash -lc "cp <windows-temp> <dest>"`.
-3. **Playwright** needs the Chromium system libs (`libnspr4 libnss3
-   libasound2t64`); without root, `apt-get download` + `dpkg-deb -x` +
-   `LD_LIBRARY_PATH` works.
+1. **Toolchain on PATH**: Node 22 / npm 10, Python 3.12 as `python` (CI and docs
+   say `python3`; on Windows use `python`), git for Windows.
+2. **Tests**: `python -m unittest discover -s tests` (pipeline), in `web/`:
+   `npm ci`, `npm run lint`, `npm run test:unit`, `npm run test:e2e`. Playwright
+   Chromium is installed for Windows (`%LOCALAPPDATA%\ms-playwright`); run
+   `npx playwright install chromium` again if it is missing.
+3. **`data/raw/`** (~1.2 GB, gitignored) is kept locally; re-fetch with the
+   `tools/fetch_*.py` scripts if missing.
+4. **PowerShell note**: native tools that write progress to stderr (e.g.
+   `python -m unittest`) can show a red `NativeCommandError` even when the tests
+   pass — read the summary / check `$LASTEXITCODE` rather than trusting the
+   colour.
 
 ## Commit / issue conventions
 
